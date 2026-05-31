@@ -1,0 +1,567 @@
+/* шрифт */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f4f7f9;
+    font-family: 'Inter', Arial, sans-serif; 
+    color: #333;
+    line-height: 1.5;
+    margin: 0;
+}
+
+/*                    ШАПКА САЙТА                      */
+.banner {
+    background-image: url('images/transport/Слободской._Храмовый_комплекс.jpg');
+    background-size: cover;
+    background-position: center 88%;
+    height: 358px; 
+    position: relative;
+    display: flex;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.overlay {
+    background: linear-gradient(to bottom, rgba(26, 54, 93, 0.85) 0%, rgba(26, 54, 93, 0.6) 100%);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.header-content-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    gap: 15px;
+    width: 100%;
+}
+
+.main-logo {
+    width: 90px;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.logo-link {
+    display: flex;
+    text-decoration: none;
+    outline: none;
+}
+
+.main-logo:hover {
+    transform: rotate(-2deg) scale(1.1); 
+}
+
+.header-text {
+    text-align: left;
+}
+
+.header-content-top h1 {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+    color: white;
+    text-transform: uppercase;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.sub-logo {
+    margin: 5px 0 0 0;
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+.banner-center-text {
+    margin-bottom: 0;
+    margin-top: 15px;
+}
+
+.overlay h2 {
+    color: #ffffff !important;
+    font-size: 2.1rem;
+    margin:0 0 8px 0;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+.center-text {
+    color: #ebb779;
+    font-size: 1.25rem;
+    font-style: italic;
+    margin: 0;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/*       НАВИГАЦИОННОЕ МЕНЮ             */
+nav {
+    width: 100%;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 0;
+    position: sticky;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    text-align: center;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+    max-width: 1200px;
+    width: 100%;
+    flex-wrap: wrap;
+}
+
+nav ul li {
+    display: flex;
+    flex: 1;
+    min-width: 110px; /* Предотвращает сильное сжатие кнопок */
+}
+
+nav ul li a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    color: #1a4f8b;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    padding: 18px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s ease;
+}
+
+nav ul li a:hover {
+    background-color: #f8f9fa;
+    border-bottom: 3px solid #66b2ff;
+    color: #4d68e4;
+}
+
+nav ul li a.active {
+    background-color: rgba(140, 191, 248, 0.1); 
+    color: #1a4f8b;
+    border-bottom: 3px solid #5badff; 
+    font-weight: 700;
+}
+
+/* ОСНОВНЫЕ КОНТЕЙНЕРЫ СТРАНИЦЫ И СЕКЦИИ (Универсальные стили) */
+main, .general-main {
+    flex: 1;
+    width: 90%;
+    max-width: 900px;
+    margin: 30px auto;
+    background: white; 
+    padding: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); 
+    border-radius: 10px;
+    word-wrap: break-word;
+}
+
+h1, h2, h3 {
+    color: #2d3748;
+}
+
+/* Общие заголовки секций на внутренних страницах */
+.general-section h2 {
+    color: #1a4f8b; 
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+}
+
+.general-section:first-child h2 {
+    margin-top: 0;
+}
+
+/* (Картинка слева + текст справа) */
+.general-block {
+    display: flex;
+    align-items: flex-start; /* flex-start, чтобы текст не прыгал по высоте */
+    gap: 25px;           
+    margin-bottom: 35px; 
+}
+
+/* Картинки внутри универсальных блоков */
+.general-block img, .general-block-img {
+    flex: 0 0 280px;    
+    height: 190px;   
+    width: 280px;   
+    object-fit: cover;   
+    border-radius: 8px;  
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.general-block-text {
+    flex: 1;             
+    text-align: left;
+}
+
+.general-block-text h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    color: #2d3748;
+    font-size: 1.25rem;
+    text-align: left; /* Текст внутри блоков выравниваем по левому краю */
+}
+
+.general-block-text p {
+    margin: 0 0 8px 0;
+    line-height: 1.5;    
+    color: #4a5568;
+}
+
+/*   Уведомление об обновлении меню */
+.future-update-notice {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background-color: #f7fafc;
+    border-left: 3px solid #cbd5e0;
+    font-size: 0.85rem;
+    color: #718096;
+    font-style: italic;
+}
+
+/*                        ТРАНСПОРТ (ТАБЛИЦЫ, МАРШРУТЫ, ТАКСИ)                */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto; 
+    margin: 20px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 8px 8px 0 0;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    background-color: #1a4f8b;
+    color: white;
+    text-align: left;
+    border: none;
+    padding: 15px;
+}
+
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    color: #333;
+}
+
+tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+tr:hover {
+    background-color: #e6f0fa;
+    transition: background-color 0.2s ease;
+}
+
+.badge {
+    display: inline-block;
+    width: 42px;
+    height: 42px;
+    line-height: 42px; 
+    text-align: center;
+    color: #ffffff !important; 
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 30%; 
+    font-size: 0.85rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.badge:hover {
+    transform: scale(1.08); 
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.badge-main { background-color: #1a4f8b; }
+.badge-spec { background-color: #9a9fa0; }
+
+.stops {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: #666666;
+}
+
+/*                  Блок такси                    */
+.taxi-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.taxi-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0; 
+    border-radius: 8px;       
+    padding: 20px;            
+    flex: 1 1 250px; 
+    min-width: 250px; 
+}
+
+.taxi-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    text-align: left;
+}
+
+.taxi-card p {
+    font-size: 0.95rem;
+    color: #555555;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.taxi-btn {
+    width: 100%;
+    display: inline-block;
+    background-color: #1a4f8b; 
+    color: #ffffff;       
+    padding: 10px 15px;   
+    text-decoration: none;   
+    border-radius: 5px;   
+    font-weight: bold;
+    text-align: center;
+    transition: background 0.2s ease;
+}
+
+.taxi-btn:hover {
+    background-color: #2c6eb5;
+}
+
+.app-links {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-small {
+    flex: 1;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+}
+
+.taxi-logo {
+    width: 30px;
+    height: 25px;
+    vertical-align: middle;
+    padding-right: 8px;
+}
+
+/*                   КАРТА И ДОСТОПРИМЕЧАТЕЛЬНОСТИ                  */
+.map-window {
+    width: 100%;
+    height: 450px;           
+    margin-top: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+    overflow: hidden;        
+}
+
+.landmark-item {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.landmark-item h3 {
+    text-align: left;
+    color: #1a4f8b;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0; 
+    padding-bottom: 4px;
+}
+
+.landmark-item dl dt {
+    font-weight: bold;
+    color: #4a5568;
+    display: inline;
+}
+
+.landmark-item dl dd {
+    display: inline;
+    margin-left: 5px;
+    margin-right: 15px; 
+}
+
+.landmark-item dl dd::after {
+    content: "\A";
+    white-space: pre;
+}
+
+/* Справочник на Главной (списки определений) */
+.main-directory {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.main-directory dt {
+    font-size: 1.15rem;
+    font-weight: bold;
+    margin-top: 20px;
+    border-bottom: 1px solid #e2e8f0; 
+    padding-bottom: 4px;
+}
+
+.main-directory dt a {
+    color: #1a4f8b;           
+    text-decoration: none;    
+    transition: color 0.15s ease;
+}
+
+.main-directory dt a:hover {
+    color: #2c6eb5;           
+    text-decoration: underline; 
+}
+
+.main-directory dd {
+    margin-left: 0;           
+    margin-top: 6px;
+    color: #4a5568;          
+    font-size: 0.95rem;
+}
+
+/*                          ПОДВАЛ                       */
+footer {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9em;
+    color: #555;
+    margin-top: auto;
+    background-color: #ffffff;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+/*                      АДАПТИВНОСТЬ                         */
+
+
+/* Для планшетов и больших телефонов */
+@media (max-width: 768px) {
+    .banner {
+        height: 280px;
+    }
+    
+    .overlay h2 {
+        font-size: 1.5rem;
+    }
+
+    nav ul li {
+        flex: 1 1 30%; /* 3 кнопки в ряд */
+    }
+}
+
+/* Для смартфонов (основной) */
+@media (max-width: 600px) {
+    /* 1. Компактная шапка */
+    .banner {
+        height: 220px; /* Узкая аккуратная полоса */
+    }
+
+    .overlay {
+        padding: 10px;
+        justify-content: center;
+    }
+
+    /* СКРЫВАЕМ лишний текст */
+    .banner-center-text, 
+    .center-text,
+    .overlay h2 { 
+        display: none !important; 
+    }
+
+    .header-content-top {
+        flex-direction: row; /* Лого и название в одну линию */
+        gap: 10px;
+    }
+
+    .main-logo {
+        width: 70px;
+    }
+
+    .header-content-top h1 {
+        font-size: 1.3rem;
+    }
+
+    .sub-logo {
+        font-size: 14px;
+    }
+
+    /* 2. Удобное мобильное меню */
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+    }
+
+    nav ul li {
+        flex: 1 1 50%; /* Кнопки парами 2х2 */
+        border: 0.5px solid #eee;
+    }
+    
+    /* Последняя кнопка на всю ширину */
+    nav ul li:last-child {
+        flex: 1 1 100%;
+    }
+
+    nav ul li a {
+        padding: 12px 5px;
+        font-size: 11px;
+        border-bottom: none !important;
+    }
+
+    /* Выделяем активную страницу цветом */
+    nav ul li a.active {
+        background-color: #1a4f8b;
+        color: white;
+    }
+
+    /* 3. Контент в одну колонку */
+    main, .general-main {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .general-block {
+        flex-direction: column; /* Картинка сверху, текст снизу */
+        align-items: center;
+        text-align: center;
+    }
+
+    .general-block img {
+        width: 100%;
+        height: auto;
+        max-height: 200px;
+    }
+    
+    .general-block-text h3 {
+        text-align: center; /* Центрируем заголовки в блоках на мобилках */
+    }
+}
